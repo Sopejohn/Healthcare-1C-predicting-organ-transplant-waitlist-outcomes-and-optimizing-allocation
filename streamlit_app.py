@@ -36,37 +36,37 @@ st.markdown(
     .block-container { padding-top: 1.5rem; padding-bottom: 2rem; }
     .kpi-card {
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
+        border: 1px solid #D5E3E8;
         border-radius: 10px;
         padding: 1rem 1.15rem;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 1px 3px rgba(22, 50, 79, 0.05);
     }
     .kpi-label {
         font-size: 0.78rem;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        color: #64748B;
+        color: #4A6572;
         margin-bottom: 0.25rem;
     }
     .kpi-value {
         font-size: 1.65rem;
         font-weight: 700;
-        color: #0F172A;
+        color: #16324F;
         line-height: 1.2;
     }
     .kpi-delta {
         font-size: 0.82rem;
-        color: #0F766E;
+        color: #00897B;
         margin-top: 0.25rem;
         font-weight: 500;
     }
     .banner-note {
-        background: #F0FDFA;
-        border-left: 4px solid #0F766E;
+        background: #EAF2F5;
+        border-left: 4px solid #00897B;
         padding: 0.85rem 1.1rem;
         border-radius: 6px;
-        color: #134E4A;
+        color: #16324F;
         margin-bottom: 1rem;
     }
     .banner-warn {
@@ -326,7 +326,7 @@ elif page == "Model Comparison & Curves":
         "LogReg Baseline A": "#93C5FD",
         "LogReg Baseline B": "#1D4ED8",
         "RF Baseline A": "#86EFAC",
-        "RF Baseline B (Winner)": "#0F766E",
+        "RF Baseline B (Winner)": "#00897B",
     }
     dashes = {
         "LogReg Baseline A": "dash",
@@ -467,7 +467,7 @@ elif page == "Model Comparison & Curves":
                     x=df_dec_rf["decile"],
                     y=df_dec_rf["obs_rate"] * 100,
                     name="RF Baseline B Observed Rate (%)",
-                    marker_color="#0F766E",
+                    marker_color="#00897B",
                 )
             )
             fig_dec.add_trace(
@@ -505,7 +505,7 @@ elif page == "Model Comparison & Curves":
                 orientation="h",
                 title="Top 15 Predictors — Random Forest Baseline B",
                 labels={"importance": "Gini Feature Importance", "feature": "Feature"},
-                color_discrete_sequence=["#0F766E"],
+                color_discrete_sequence=["#00897B"],
             )
             fig_imp.update_layout(height=420, margin=dict(l=10, r=20, t=50, b=20))
             st.plotly_chart(fig_imp, width='stretch')
@@ -589,7 +589,7 @@ elif page == "Interactive Threshold Lab":
 
     with col_curve:
         fig_sw = go.Figure()
-        fig_sw.add_trace(go.Scatter(x=rf_sweep["threshold"], y=rf_sweep["recall"] * 100, name="Recall / Sensitivity (%)", line=dict(color="#0F766E", width=3)))
+        fig_sw.add_trace(go.Scatter(x=rf_sweep["threshold"], y=rf_sweep["recall"] * 100, name="Recall / Sensitivity (%)", line=dict(color="#00897B", width=3)))
         fig_sw.add_trace(go.Scatter(x=rf_sweep["threshold"], y=rf_sweep["precision"] * 100, name="Precision / PPV (%)", line=dict(color="#2563EB", width=2.5)))
         fig_sw.add_trace(go.Scatter(x=rf_sweep["threshold"], y=rf_sweep["fpr"] * 100, name="False Alarm Rate / FPR (%)", line=dict(color="#E11D48", width=2, dash="dash")))
         fig_sw.add_trace(go.Scatter(x=rf_sweep["threshold"], y=rf_sweep["f1"] * 100, name="F1-Score (×100)", line=dict(color="#D97706", width=2.5)))
@@ -655,7 +655,7 @@ elif page == "Subgroup Fairness Audit":
             text=view_df["ROC-AUC"].map(lambda v: f"{v:.3f}"),
         )
         fig_auc.add_hrect(y0=mean_auc - 0.05, y1=mean_auc + 0.05, fillcolor="#22C55E", opacity=0.14, line_width=0)
-        fig_auc.add_hline(y=mean_auc, line_color="#0F766E", line_width=2, annotation_text="Cohort Mean (0.7001)")
+        fig_auc.add_hline(y=mean_auc, line_color="#00897B", line_width=2, annotation_text="Cohort Mean (0.7001)")
         fig_auc.update_layout(yaxis_range=[0.55, 0.80], height=430, xaxis_tickangle=-25)
         st.plotly_chart(fig_auc, width='stretch')
 
@@ -781,7 +781,7 @@ elif page == "Candidate Risk Simulator":
         tier_label, tier_color = "Tier 1: YELLOW ALERT (4.0%–7.9%)", "#D97706"
         action_text = "Elevated waitlist risk: schedule proactive telehealth, lab review, and hemodialysis optimization."
     else:
-        tier_label, tier_color = "GREEN: Routine Surveillance (< 4.0%)", "#0F766E"
+        tier_label, tier_color = "GREEN: Routine Surveillance (< 4.0%)", "#00897B"
         action_text = "Below 4.0% waitlist prevalence average: continue standard annual recertification monitoring."
 
     # Compute exact Cox PH Survival Trajectory: S(t | x) = S0(t) ** exp(sum(beta * (x - mean)))
@@ -831,7 +831,7 @@ elif page == "Candidate Risk Simulator":
             x=t_grid,
             y=s_pred,
             name="Simulated Candidate (Cox PH Trajectory)",
-            line=dict(color="#0F172A", width=4),
+            line=dict(color="#16324F", width=4),
         )
     )
     fig_sim.update_layout(
