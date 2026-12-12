@@ -1,4 +1,6 @@
 data/restricted
 
-# Local Python environment
+# Local Python environment & cache
 .venv/
+__pycache__/
+*.pyc
